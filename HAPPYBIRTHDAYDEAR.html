@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Mission: Kekura's Birthday 🎂</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        font-family: Arial, Helvetica, sans-serif;
+        background: linear-gradient(135deg, #12002f, #3b096b, #ff4f9a);
+        color: white;
+        min-height: 100vh;
+        overflow-x: hidden;
+    }
+
+    .container {
+        width: 92%;
+        max-width: 900px;
+        margin: auto;
+        text-align: center;
+    }
+
+    section {
+        padding: 70px 0;
+    }
+
+    h1 {
+        font-size: clamp(2.5rem, 8vw, 5rem);
+        margin-bottom: 15px;
+    }
+
+    h2 {
+        font-size: 2rem;
+        margin-bottom: 20px;
+    }
+
+    p {
+        line-height: 1.7;
+        color: #f5eaff;
+    }
+
+    button {
+        border: none;
+        padding: 14px 24px;
+        border-radius: 30px;
+        font-size: 1rem;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+        margin: 8px;
+    }
+
+    button:hover {
+        transform: scale(1.08);
+    }
+
+    .primary-btn {
+        background: white;
+        color: #7b1fa2;
+    }
+
+    .danger-btn {
+        background: #ff3b6b;
+        color: white;
+    }
+
+    .card {
+        background: rgba(255,255,255,0.12);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255,255,255,0.2);
+        border-radius: 25px;
+        padding: 30px;
+        margin: 25px 0;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    }
+
+    /* HERO */
+
+    #hero {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .emoji {
+        font-size: 5rem;
+        animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+        0%, 100% {
+            transform: translateY(0);
+        }
+
+        50% {
+            transform: translateY(-20px);
+        }
+    }
+
+    .subtitle {
+        font-size: 1.2rem;
+        margin-bottom: 25px;
+    }
+
+    /* COUNTDOWN */
+
+    .countdown {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+        margin-top: 30px;
+    }
+
+    .time-box {
+        background: rgba(255,255,255,0.15);
+        padding: 20px 10px;
+        border-radius: 18px;
+    }
+
+    .time-box span {
+        display: block;
+        font-size: 2rem;
+        font-weight: bold;
+    }
+
+    .time-box small {
+        color: #ddd;
+    }
+
+    /* STATS */
+
+    .stats {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+    .stat {
+        background: rgba(255,255,255,0.1);
+        border-radius: 18px;
+        padding: 25px;
+    }
+
+    .stat-number {
+        font-size: 2rem;
+        font-weight: bold;
+        margin-bottom: 5px;
+    }
+
+    /* GIFTS */
+
+    .gifts {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+    }
+
+    .gift {
+        background: rgba(255,255,255,0.12);
+        border-radius: 20px;
+        padding: 25px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .gift:hover {
+        transform: translateY(-8px);
+        background: rgba(255,255,255,0.2);
+    }
+
+    .gift-icon {
+        font-size: 3rem;
+        margin-bottom: 10px;
+    }
+
+    .gift-message {
+        display: none;
+        margin-top: 10px;
+        color: #ffe3f1;
+    }
+
+    /* QUIZ */
+
+    .quiz-option {
+        display: block;
+        width: 90%;
+        max-width: 400px;
+        margin: 10px auto;
+        background: rgba(255,255,255,0.15);
+        color: white;
+    }
+
+    .quiz-option:hover {
+        background: white;
+        color: #7b1fa2;
+    }
+
+    #quizResult {
+        margin-top: 20px;
+        font-weight: bold;
+        font-size: 1.2rem;
+    }
+
+    /* FINAL */
+
+    #final {
+        display: none;
+        min-height: 100vh;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+    }
+
+    .birthday-name {
+        font-size: clamp(2.5rem, 10vw, 6rem);
+        background: linear-gradient(90deg, #fff, #ffd1e7, #fff);
+        -webkit-background-clip: text;
+        color: transparent;
+        animation: shine 2s infinite;
+    }
+
+    @keyframes shine {
+        0% {
+            opacity: 0.6;
+        }
+
+        50% {
+            opacity: 1;
+        }
+
+        100% {
+            opacity: 0.6;
+        }
+    }
+
+    /* CONFETTI */
+
+    .confetti {
+        position: fixed;
+        width: 10px;
+        height: 10px;
+        top: -20px;
+        animation: fall linear forwards;
+        z-index: 9999;
+    }
+
+    @keyframes fall {
+        to {
+            transform: translateY(110vh) rotate(720deg);
+        }
+    }
+
+    /* FOOTER */
+
+    footer {
+        text-align: center;
+        padding: 30px;
+        color: #e8ccec;
+        font-size: 0.9rem;
+    }
+
+    @media(max-width: 650px) {
+
+        .countdown {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .gifts {
+            grid-template-columns: 1fr;
+        }
+
+        .stats {
+            grid-template-columns: 1fr;
+        }
+
+        section {
+            padding: 50px 0;
+        }
+
+        .card {
+            padding: 22px;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+
+<section id="hero">
+
+    <div class="container">
+
+        <div class="emoji">🎂</div>
+
+        <h1>Mission: Birthday Boy</h1>
+
+        <p class="subtitle">
+            A highly unnecessary website has been created...
+            specifically for <strong>Kekura</strong>. 😂
+        </p>
+
+        <button class="primary-btn" onclick="startMission()">
+            🚀 Start Mission
+        </button>
+
+        <div class="card">
+
+            <h2>⏳ Birthday Countdown</h2>
+
+            <p>Counting down to August 22...</p>
+
+            <div class="countdown">
+
+                <div class="time-box">
+                    <span id="days">00</span>
+                    <small>Days</small>
+                </div>
+
+                <div class="time-box">
+                    <span id="hours">00</span>
+                    <small>Hours</small>
+                </div>
+
+                <div class="time-box">
+                    <span id="minutes">00</span>
+                    <small>Minutes</small>
+                </div>
+
+                <div class="time-box">
+                    <span id="seconds">00</span>
+                    <small>Seconds</small>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- MISSION -->
+
+<section id="mission">
+
+    <div class="container">
+
+        <div class="card">
+
+            <h2>🚨 Important Announcement</h2>
+
+            <p>
+                After extensive investigation, we have confirmed
+                that Kekura is getting older.
+            </p>
+
+            <br>
+
+            <p>
+                Unfortunately, there is currently no known cure.
+                😭
+            </p>
+
+            <button class="danger-btn" onclick="dontPress()">
+                ⚠️ DO NOT PRESS THIS
+            </button>
+
+            <p id="warningMessage"></p>
+
+        </div>
+
+
+        <!-- FUNNY STATS -->
+
+        <div class="card">
+
+            <h2>📊 Official Kekura Statistics</h2>
+
+            <div class="stats">
+
+                <div class="stat">
+                    <div class="stat-number">99%</div>
+                    <p>Human</p>
+                </div>
+
+                <div class="stat">
+                    <div class="stat-number">1%</div>
+                    <p>Pure Chaos</p>
+                </div>
+
+                <div class="stat">
+                    <div class="stat-number">100%</div>
+                    <p>Certified Birthday Boy</p>
+                </div>
+
+                <div class="stat">
+                    <div class="stat-number">∞</div>
+                    <p>Level of Unpredictability</p>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- GIFTS -->
+
+        <div class="card">
+
+            <h2>🎁 Mystery Gifts</h2>
+
+            <p>
+                Click the gifts. You have been warned.
+            </p>
+
+            <div class="gifts">
+
+                <div class="gift" onclick="openGift(1)">
+                    <div class="gift-icon">🎁</div>
+                    <strong>Gift #1</strong>
+                    <p class="gift-message" id="gift1">
+                        You have received... absolutely nothing. 😂
+                    </p>
+                </div>
+
+                <div class="gift" onclick="openGift(2)">
+                    <div class="gift-icon">🎁</div>
+                    <strong>Gift #2</strong>
+                    <p class="gift-message" id="gift2">
+                        One year older. Congratulations. 😭
+                    </p>
+                </div>
+
+                <div class="gift" onclick="openGift(3)">
+                    <div class="gift-icon">🎁</div>
+                    <strong>Gift #3</strong>
+                    <p class="gift-message" id="gift3">
+                        You get a free lifetime supply of good vibes. ❤️
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- QUIZ -->
+
+        <div class="card">
+
+            <h2>🧠 How Well Do You Know Yourself?</h2>
+
+            <p>
+                What happens on August 22?
+            </p>
+
+            <button class="quiz-option" onclick="quiz(false)">
+                Nothing important
+            </button>
+
+            <button class="quiz-option" onclick="quiz(true)">
+                Kekura's birthday 🎂
+            </button>
+
+            <button class="quiz-option" onclick="quiz(false)">
+                The internet crashes
+            </button>
+
+            <div id="quizResult"></div>
+
+        </div>
+
+
+        <!-- FINAL BUTTON -->
+
+        <div class="card">
+
+            <h2>🎉 Final Mission</h2>
+
+            <p>
+                You've reached the end.
+                But there's one thing left to do...
+            </p>
+
+            <button class="primary-btn" onclick="birthdayReveal()">
+                🎂 Reveal Birthday Surprise
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FINAL -->
+
+<section id="final">
+
+    <div class="container">
+
+        <div style="font-size:5rem;">
+            🎉🎂🥳
+        </div>
+
+        <h1 class="birthday-name">
+            HAPPY BIRTHDAY
+        </h1>
+
+        <h1>
+            KEKURA! 🎉
+        </h1>
+
+        <div class="card">
+
+            <p style="font-size:1.2rem;">
+
+                Happy Birthday, Kekura! 🥳🎂
+                <br><br>
+
+                May this new year of your life bring you
+                happiness, success, good health, unforgettable
+                memories and plenty of reasons to smile.
+                <br><br>
+
+                Stay amazing, stay yourself...
+                and please try not to become TOO old. 😂
+                <br><br>
+
+                Have the best birthday ever! ❤️🎉
+
+            </p>
+
+        </div>
+
+        <button class="primary-btn" onclick="location.reload()">
+            🔄 Play Again
+        </button>
+
+    </div>
+
+</section>
+
+
+<footer>
+    Made with 😂 + ❤️ specifically for Kekura
+</footer>
+
+
+<script>
+
+/* =========================
+   START MISSION
+========================= */
+
+function startMission() {
+
+    document.getElementById("mission")
+        .scrollIntoView({
+            behavior: "smooth"
+        });
+
+    confettiBurst(30);
+}
+
+
+/* =========================
+   COUNTDOWN
+========================= */
+
+function updateCountdown() {
+
+    const now = new Date();
+
+    let year = now.getFullYear();
+
+    let birthday = new Date(
+        year,
+        7,
+        22,
+        0,
+        0,
+        0
+    );
+
+    if (now > birthday) {
+
+        birthday = new Date(
+            year + 1,
+            7,
+            22,
+            0,
+            0,
+            0
+        );
+
+    }
+
+    const difference =
+        birthday - now;
+
+    const days =
+        Math.floor(
+            difference /
+            (1000 * 60 * 60 * 24)
+        );
+
+    const hours =
+        Math.floor(
+            (difference /
+            (1000 * 60 * 60)) % 24
+        );
+
+    const minutes =
+        Math.floor(
+            (difference /
+            (1000 * 60)) % 60
+        );
+
+    const seconds =
+        Math.floor(
+            (difference /
+            1000) % 60
+        );
+
+
+    document.getElementById("days")
+        .textContent =
+        String(days).padStart(2, "0");
+
+    document.getElementById("hours")
+        .textContent =
+        String(hours).padStart(2, "0");
+
+    document.getElementById("minutes")
+        .textContent =
+        String(minutes).padStart(2, "0");
+
+    document.getElementById("seconds")
+        .textContent =
+        String(seconds).padStart(2, "0");
+
+}
+
+setInterval(updateCountdown, 1000);
+
+updateCountdown();
+
+
+/* =========================
+   DO NOT PRESS
+========================= */
+
+let pressCount = 0;
+
+function dontPress() {
+
+    pressCount++;
+
+    const message =
+        document.getElementById("warningMessage");
+
+    if (pressCount === 1) {
+
+        message.textContent =
+            "I literally told you NOT to press it. 😭";
+
+    } else if (pressCount === 2) {
+
+        message.textContent =
+            "You pressed it AGAIN?! 😂";
+
+    } else if (pressCount === 3) {
+
+        message.textContent =
+            "Okay. You clearly cannot be trusted. 🚨";
+
+    } else {
+
+        message.textContent =
+            "STOP TOUCHING THE BUTTON!!! 😂😂😂";
+
+        confettiBurst(20);
+    }
+
+}
+
+
+/* =========================
+   GIFTS
+========================= */
+
+function openGift(number) {
+
+    const gift =
+        document.getElementById(
+            "gift" + number
+        );
+
+    if (gift.style.display === "block") {
+
+        gift.style.display = "none";
+
+    } else {
+
+        gift.style.display = "block";
+
+    }
+
+}
+
+
+/* =========================
+   QUIZ
+========================= */
+
+function quiz(correct) {
+
+    const result =
+        document.getElementById("quizResult");
+
+    if (correct) {
+
+        result.textContent =
+            "Correct! 🎉 You actually know yourself. 😂";
+
+        confettiBurst(25);
+
+    } else {
+
+        result.textContent =
+            "WRONG! 😭 Please investigate your own birthday.";
+
+    }
+
+}
+
+
+/* =========================
+   FINAL REVEAL
+========================= */
+
+function birthdayReveal() {
+
+    document.getElementById("mission")
+        .style.display = "none";
+
+    document.querySelector("footer")
+        .style.display = "none";
+
+    const final =
+        document.getElementById("final");
+
+    final.style.display = "flex";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+    confettiBurst(150);
+
+}
+
+
+/* =========================
+   CONFETTI
+========================= */
+
+function confettiBurst(amount) {
+
+    for (let i = 0; i < amount; i++) {
+
+        const confetti =
+            document.createElement("div");
+
+        confetti.className =
+            "confetti";
+
+        confetti.style.left =
+            Math.random() * 100 + "vw";
+
+        confetti.style.animationDuration =
+            (Math.random() * 3 + 2) + "s";
+
+        confetti.style.transform =
+            `rotate(${Math.random() * 360}deg)`;
+
+        confetti.style.background =
+            randomColor();
+
+        confetti.style.width =
+            (Math.random() * 8 + 5) + "px";
+
+        confetti.style.height =
+            (Math.random() * 8 + 5) + "px";
+
+        document.body.appendChild(confetti);
+
+        setTimeout(() => {
+
+            confetti.remove();
+
+        }, 6000);
+
+    }
+
+}
+
+
+function randomColor() {
+
+    const colors = [
+        "#ff4f9a",
+        "#ffd166",
+        "#06d6a0",
+        "#4cc9f0",
+        "#ffffff",
+        "#ff006e",
+        "#8338ec"
+    ];
+
+    return colors[
+        Math.floor(
+            Math.random() * colors.length
+        )
+    ];
+
+}
+
+</script>
+
+</body>
+</html>
